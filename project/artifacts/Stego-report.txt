@@ -1,5 +1,5 @@
 STAGE 5 — STEGANOGRAPHY ANALYSIS REPORT (Final Scenario)
-Analyst: Member 3
+Analyst: Abdulaziz
 
 Carved Images Used as Stego Carriers:
 1. Carved .GIF — found at 0x3A2D83000  --> stego_0x3A2D83000.gif

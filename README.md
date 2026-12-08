@@ -18,8 +18,9 @@ hex editing, e-mail-header analysis and bit shifting.
 This is real student coursework, so **personal information was removed or replaced** before
 it was made public. Specifically:
 
-- **Student names** (4 team members) → replaced with **Member 1–4**.
-- **Student ID numbers** and the **instructor's name** → **removed**.
+- The four **team members' names** and the **advisor's name** are **kept** as project credit —
+  they worked on this project together — but **no other personal data** about them is included.
+- **Student ID numbers** → **removed** throughout (report, slides, filenames, output data).
 - **Document properties** (author / last-modified-by) on every Office file → set to **"CIT-218 Team"**.
 - **HW2** was built around the author's **real student ID card, a personal photo and a
   personal video**. None of that media is included — HW2 is reproduced as a method
@@ -63,8 +64,8 @@ drive and deleted to cover tracks.
 
 ```
 project/
-├── CIT-218 Network Forensics - Final Report.docx   # full report (redacted)
-├── CIT-218 Network Forensics - Presentation.pptx   # slide deck (redacted)
+├── CIT-218 Network Forensics Investigation - Final Report.docx   # full report (redacted)
+├── CIT-218 Network Forensics - Presentation.pptx                 # slide deck (redacted)
 └── artifacts/
     ├── network_timeline.csv / .xlsx   # Stage-2 network event timeline
     ├── sources.txt                    # tools, commands and evidence sources
@@ -100,7 +101,9 @@ Comparing password-protection tools, e-mail-header forensics (Gmail vs Outlook),
 | **Course** | CIT-218: Computer Forensics and Investigations |
 | **Project** | Network Forensics on a Simulated Corporate Breach (Team 2A) |
 | **Semester** | 251 |
-| **Author** | [Gakbo](https://github.com/Gakbo) and team |
+| **Team** | Mohammed Khalil Al Saeed (team lead), Abdulrahman Nabeel Faisal, Abdulaziz Almoajil, Saud Almarri |
+| **Advisor** | Dr. Muhammed Faisal |
+| **Maintainer** | [Gakbo](https://github.com/Gakbo) |
 
 ---
 
