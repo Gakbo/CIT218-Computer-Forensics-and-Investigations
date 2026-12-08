@@ -1,0 +1,65 @@
+﻿Most Recently Used
+Item,Category,Path,Date Last Accessed,Windows User,Evidence Location,Timezone
+Hidden,Recent Files,,"24/12/30, 01:43:53",Jo,JO_Workstation-0:\Documents and Settings\Jo\NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Explorer\RecentDocs\15,+3:00
+Hidden,Link (Shortcut) Files,E:\Pics,"24/12/30, 01:43:53",Jo,JO_Workstation-0:\Documents and Settings\Jo\Recent\Hidden.lnk,+3:00
+patent03.JPG,Recent Files,,"24/12/30, 01:43:53",Jo,JO_Workstation-0:\Documents and Settings\Jo\NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Explorer\RecentDocs\.JPG\3,+3:00
+patent03.JPG,Link (Shortcut) Files,E:\Pics\Hidden,"24/12/30, 01:43:53",Jo,JO_Workstation-0:\Documents and Settings\Jo\Recent\patent03.lnk,+3:00
+Downloads,Link (Shortcut) Files,C:\Documents and Settings\Jo\My Documents,"18/12/30, 00:09:40",Jo,JO_Workstation-0:\Documents and Settings\Jo\Recent\Downloads.lnk,+3:00
+US5041044.pdf,Link (Shortcut) Files,C:\Documents and Settings\Jo\My Documents\Downloads,"18/12/30, 00:09:40",Jo,JO_Workstation-0:\Documents and Settings\Jo\Recent\US5041044.lnk,+3:00
+US5041044.pdf,Recent Files,,"18/12/30, 00:09:40",Jo,JO_Workstation-0:\Documents and Settings\Jo\NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Explorer\RecentDocs\.pdf\0,+3:00
+patent01.JPG,Link (Shortcut) Files,E:\Pics\Hidden,"16/12/30, 23:50:09",Jo,JO_Workstation-0:\Documents and Settings\Jo\Recent\patent01.lnk,+3:00
+Pics,Link (Shortcut) Files,C:\Documents and Settings\Jo\Desktop,"14/12/30, 01:32:32",Jo,JO_Workstation-0:\Documents and Settings\Jo\Recent\Pics.lnk,+3:00
+diit-1.5.jar,Recent Files,,"14/12/30, 01:32:32",Jo,JO_Workstation-0:\Documents and Settings\Jo\NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Explorer\RecentDocs\.jar\0,+3:00
+
+Installed Programs
+Program Name,Install Path,Date Installed,Windows User,Evidence Location,Timezone
+Update for Windows XP (KB971737),,"22/12/30, 03:00:00",N/A,JO_Workstation-0:\Windows\System32\Config\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\KB971737,+3:00
+
+Autorun Commands
+Item,Image Path,Windows User,Evidence Location,Timezone
+BrStsWnd,C:\Program Files\Brownie\BrstsWnd.exe Autorun,,JO_Workstation-0:\Windows\System32\Config\SOFTWARE\Microsoft\Windows\CurrentVersion\Run\BrStsWnd,+3:00
+
+UserAssist
+Item,Date Last Used,Count,Windows User,Evidence Location,Timezone
+UEME_RUNPATH:C:\WINDOWS\system32\cmd.exe,"24/12/30, 20:00:25",24,Jo,JO_Workstation-0:\Documents and Settings\Jo\NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist\{75048700-EF1F-11D0-9888-006097DEACF9}\Count\HRZR_EHACNGU:P:\JVAQBJF\flfgrz32\pzq.rkr,+3:00
+
+Shellbags
+Item,Path,Date Created,Date Modified,Date Accessed,Registry Location,Timezone
+C:\,Desktop\C:\,,"24/12/30, 20:09:08",,JO_Workstation-0:\Documents and Settings\Jo\NTUSER.DAT\Software\Microsoft\Windows\ShellNoRoam\BagMRU\0\1,+3:00
+
+Recycle Bin
+Original File Name,Original File Path,File Size,Date Deleted,Username,Recycle Bin Name,Evidence Location,Timezone
+newFiles,C:\Documents and Settings\Jo\Desktop\,300.0 MB,"24/12/30, 19:41:12",Jo,Dc2,JO_Workstation-0:\RECYCLER\S-1-5-21-606747145-1547161642-1644491937-1003\INFO2,+3:00
+
+Prefetch
+Item,Path,Last Run Time,Last Run Time 2,Last Run Time 3,Last Run Time 4,Last Run Time 5,Last Run Time 6,Last Run Time 7,Last Run Time 8,Run Count,Timezone
+FIXCFG.EXE,\DEVICE\HARDDISKVOLUME1\PROGRAM FILES\AVG\AVG9\FIXCFG.EXE,"24/12/30, 20:06:25",,,,,,,,392,+3:00
+
+Browser History
+Title,URL,Visit Time,Last Visit Time,Visit Count,Visit Duration,Browser,Username,Profile,Evidence Location,Timezone
+pkc05.ps.gz,http://acs.lbl.gov/Projects/OPKeyX/Publications/PKC05/pkc05.ps.gz,"23/12/30, 20:35:21","23/12/30, 20:35:21",0,,Firefox,Jo,11u6o5x2.default,JO_Workstation-0:\Documents and Settings\Jo\Application Data\Mozilla\Firefox\Profiles\11u6o5x2.default\places.sqlite,+3:00
+
+Cookies
+Host,Path,Name,Value,Date Created,Date Last Accessed,Expiry Date,Browser,Username,Profile,Evidence Location,Timezone
+.google.com,/,PREF,ID=80f63b2b29ee3527:U=0e2ae45e769782f6:TM=1258755559:LM=1258999776:S=Egu8gAEMvlIEB91t,,"24/12/30, 01:38:32","27/12/32, 21:10:06",Firefox,Jo,11u6o5x2.default,JO_Workstation-0:\Documents and Settings\Jo\Application Data\Mozilla\Firefox\Profiles\11u6o5x2.default\cookies.sqlite,+3:00
+
+Search Terms
+Search Text,Date Last Searched,URL,Visit Count,Browser,Username,Profile,Evidence Location,Timezone
+quicktime,"08/12/30, 01:08:19",,1,Firefox,Jo,11u6o5x2.default,JO_Workstation-0:\Documents and Settings\Jo\Application Data\Mozilla\Firefox\Profiles\11u6o5x2.default\formhistory.sqlite,+3:00
+
+Form History
+Field Name,Value,Date First Used,Date Last Used,Times Used,Browser,Username,Profile,Evidence Location,Timezone
+free_text,windowless,"23/12/30, 19:58:23","23/12/30, 19:58:23",1,Firefox,Jo,11u6o5x2.default,JO_Workstation-0:\Documents and Settings\Jo\Application Data\Mozilla\Firefox\Profiles\11u6o5x2.default\formhistory.sqlite,+3:00
+
+Bookmarks
+Item,URL,Date Added,Browser,Windows User,Profile,Evidence Location,Timezone
+Rape conviction quashed by judges,http://news.bbc.co.uk/go/rss/-/2/hi/uk_news/scotland/edinburgh_and_east/8406437.stm,"24/12/30, 01:24:39",Firefox,Jo,11u6o5x2.default,JO_Workstation-0:\Documents and Settings\Jo\Application Data\Mozilla\Firefox\Profiles\11u6o5x2.default\places.sqlite,+3:00
+
+USB
+Item,Device Type,Product ID,Serial Number,Revision,Date Last Connected,Date First Connected,Event Type,Date Connected/Disconnected,Evidence Location,Timezone
+Logitech Inc. (VID_046d) Optical Wheel Mouse (Pid_c016),USB Human Interface Device,Optical Wheel Mouse (Pid_c016),5&2f6f8af0&0&1,,"24/12/30, 04:26:19",,-,-,JO_Workstation-0:\Windows\System32\Config\SYSTEM\ControlSet001\Enum\USB\Vid_046d&Pid_c016\5&2f6f8af0&0&1,+3:00
+
+Mounted Volumes
+Item,Mounted Volumes,Location Volume,File Location,Timezone
+C: 2dfc4d45-d5b5-11de-ba53-806d6172696f,C: 2dfc4d45-d5b5-11de-ba53-806d6172696f,MountedDevices\\DosDevices\C:,JO_Workstation-0:\Windows\System32\Config\SYSTEM\MountedDevices\\??\Volume{2dfc4d45-d5b5-11de-ba53-806d6172696f},+3:00
+

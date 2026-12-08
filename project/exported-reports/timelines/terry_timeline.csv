@@ -1,0 +1,81 @@
+﻿Most Recently Used
+Item,Category,Path,Date Last Accessed,Windows User,Evidence Location,Timezone
+Work,Recent Files,,"24/12/30, 19:03:29",terry,TERRY_Workstation-0:\Users\terry\NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Explorer\RecentDocs\1,+3:00
+Work,Link (Shortcut) Files,C:\Users\terry\Documents,"24/12/30, 19:03:29",terry,TERRY_Workstation-0:\Users\terry\AppData\Roaming\Microsoft\Windows\Recent\Work.lnk,+3:00
+fax-cover-sheet.ots,Recent Files,,"24/12/30, 19:03:28",terry,TERRY_Workstation-0:\Users\terry\NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Explorer\RecentDocs\.ots\2,+3:00
+fax-cover-sheet.ots,Link (Shortcut) Files,C:\Users\terry\Documents\Work,"24/12/30, 19:03:28",terry,TERRY_Workstation-0:\Users\terry\AppData\Roaming\Microsoft\Windows\Recent\fax-cover-sheet.ots.lnk,+3:00
+Downloads,Link (Shortcut) Files,C:\Users\terry,"24/12/30, 02:03:26",terry,TERRY_Workstation-0:\Users\terry\AppData\Roaming\Microsoft\Windows\Recent\Downloads.lnk,+3:00
+2010-monthly-calendar-blue-portrait.ots,Link (Shortcut) Files,C:\Users\terry\Downloads,"24/12/30, 02:03:16",terry,TERRY_Workstation-0:\Users\terry\AppData\Roaming\Microsoft\Windows\Recent\2010-monthly-calendar-blue-portrait.ots.lnk,+3:00
+control-chart.ots,Link (Shortcut) Files,C:\Users\terry\Downloads,"24/12/30, 02:03:02",terry,TERRY_Workstation-0:\Users\terry\AppData\Roaming\Microsoft\Windows\Recent\control-chart.ots.lnk,+3:00
+WinMail.exe,Last Visited MRU,,"24/12/30, 01:53:45",terry,TERRY_Workstation-0:\Users\terry\NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\LastVisitedPidlMRU\2,+3:00
+M57Inventory.xls,Recent Files,,"24/12/30, 01:53:09",terry,TERRY_Workstation-0:\Users\terry\NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Explorer\RecentDocs\.xls\0,+3:00
+M57Inventory.xls,Link (Shortcut) Files,C:\Users\terry\Documents\Work,"24/12/30, 01:53:09",terry,TERRY_Workstation-0:\Users\terry\AppData\Roaming\Microsoft\Windows\Recent\M57Inventory.xls.lnk,+3:00
+
+Installed Programs
+Program Name,Install Path,Date Installed,Windows User,Evidence Location,Timezone
+Microsoft Visual C++ 2008 Redistributable - x86 9.0.30729.17,,"23/12/30, 19:29:30",N/A,TERRY_Workstation-0:\Windows\System32\Config\SOFTWARE\Classes\Installer\Products\D20352A90C039D93DBF6126ECE614057,+3:00
+
+Autorun Commands
+Item,Image Path,Windows User,Evidence Location,Timezone
+SunJavaUpdateSched,"""C:\Program Files\Java\jre6\bin\jusched.exe""",,TERRY_Workstation-0:\Windows\System32\Config\SOFTWARE\Microsoft\Windows\CurrentVersion\Run\SunJavaUpdateSched,+3:00
+
+Event Logs
+Item,Event Channel,Event Time,Event ID,Event Record ID,User ID (Linux),Event Information,User,Evidence Location,Timezone
+Successful Logoff,Security,"24/12/30, 20:11:52",4634,3591,,"Logon Type: 3 (Network), Account Name: ANONYMOUS LOGON, Account Domain: NT AUTHORITY, Logon ID: 0x18E08",ANONYMOUS LOGON,TERRY_Workstation-0:\Windows\System32\winevt\Logs\Security.evtx,+3:00
+
+UserAssist
+Item,Date Last Used,Count,Windows User,Evidence Location,Timezone
+UEME_RUNPATH,"24/12/30, 19:59:11",91,terry,TERRY_Workstation-0:\Users\terry\NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist\{75048700-EF1F-11D0-9888-006097DEACF9}\Count\HRZR_EHACNGU,+3:00
+
+Shellbags
+Item,Path,Date Created,Date Modified,Date Accessed,Registry Location,Timezone
+My Computer ({20d04fe0-3aea-1069-a2d8-08002b30309d}),Desktop\My Computer ({20d04fe0-3aea-1069-a2d8-08002b30309d}),,"24/12/30, 19:03:21",,TERRY_Workstation-0:\Users\terry\AppData\Local\Microsoft\Windows\UsrClass.DAT\Local Settings\Software\Microsoft\Windows\Shell\BagMRU\0,+3:00
+
+Recycle Bin
+Original File Name,Original File Path,File Size,Date Deleted,Username,Recycle Bin Name,Evidence Location,Timezone
+CCleaner.lnk,C:\Users\terry\Desktop\,1.63 KB,"24/12/30, 19:02:26",terry,$RY1X79X.lnk,TERRY_Workstation-0:\$RECYCLE.BIN\S-1-5-21-2208166470-1304712731-358026068-1000\$IY1X79X.lnk,+3:00
+
+Prefetch
+Item,Path,Last Run Time,Last Run Time 2,Last Run Time 3,Last Run Time 4,Last Run Time 5,Last Run Time 6,Last Run Time 7,Last Run Time 8,Run Count,Timezone
+LOGONUI.EXE,\DEVICE\HARDDISKVOLUME1\WINDOWS\SYSTEM32\LOGONUI.EXE,"24/12/30, 20:11:41",,,,,,,,1,+3:00
+
+Windows Search
+Item Name Display,Item Path Display,Search Gather Time,Date Created,Date Modified,Date Accessed,File Owner,Search Auto Summary,Evidence Location,Timezone
+Windows Live Messenger Download,C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Windows Live Messenger Download,,"11/10/27, 15:55:39","11/10/27, 15:55:39","11/10/27, 15:55:39",NT AUTHORITY\SYSTEM,"@%windir%\explorer.exe,-6007",TERRY_Workstation-0:\ProgramData\Microsoft\Search\Data\Applications\Windows\Windows.edb,+3:00
+
+Anti-Forensics Artifacts
+Item,Application Name,Full Path,Date Installed,Date Last Used,Windows User,Evidence Location,Timezone
+Eraser 5.8.7,Eraser,C:\Program Files\Eraser\,"23/12/30, 03:00:00",,N/A,TERRY_Workstation-0:\Windows\System32\Config\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{B80CC46C-5839-4A48-B051-3CACF23A2718}_is1,+3:00
+
+Browser History
+Title,URL,Visit Time,Last Visit Time,Visit Count,Visit Duration,Browser,Username,Profile,Evidence Location,Timezone
+"Free sports scores, lines and picks at ScoresandOdds",http://www.scoresandodds.com/statfeed/statfeed.php?page=nfl/injury,"24/12/30, 02:56:00","24/12/30, 02:56:00",8,,Firefox,terry,fdzuqcja.default,TERRY_Workstation-0:\Users\terry\AppData\Roaming\Mozilla\Firefox\Profiles\fdzuqcja.default\places.sqlite,+3:00
+
+Downloads
+File Name,Source URL,Downloaded To,File Size,Date Download Started,Date Download Ended,Browser,Username,Profile,Evidence Location,Timezone
+python-2.6 - Shortcut.lnk,,TERRY_Workstation-0:\Users\terry\Downloads,528 Bytes,"02/12/30, 22:30:54","02/12/30, 22:30:54",Unknown,terry,,TERRY_Workstation-0:\Users\terry\Downloads\python-2.6 - Shortcut.lnk,+3:00
+
+Cookies
+Host,Path,Name,Value,Date Created,Date Last Accessed,Expiry Date,Browser,Username,Profile,Evidence Location,Timezone
+.connextra.com,/sportingbetUSA,FrequencyCappingCookie,,,"24/12/30, 02:55:58","05/01/32, 02:55:57",Firefox,terry,fdzuqcja.default,TERRY_Workstation-0:\Users\terry\AppData\Roaming\Mozilla\Firefox\Profiles\fdzuqcja.default\cookies.sqlite,+3:00
+
+Search Terms
+Search Text,Date Last Searched,URL,Visit Count,Browser,Username,Profile,Evidence Location,Timezone
+eraser,"23/12/30, 19:27:19",http://www.google.com/search?rlz=1C1GGLS_enUS354US355&sourceid=chrome&ie=UTF-8&q=eraser,1,Chrome,terry,Default,TERRY_Workstation-0:\Users\terry\AppData\Local\Google\Chrome\User Data\Default\History,+3:00
+
+Form History
+Field Name,Value,Date First Used,Date Last Used,Times Used,Browser,Username,Profile,Evidence Location,Timezone
+email,t93940@gmail.com,"20/12/30, 21:10:43","20/12/30, 21:10:43",1,Firefox,terry,fdzuqcja.default,TERRY_Workstation-0:\Users\terry\AppData\Roaming\Mozilla\Firefox\Profiles\fdzuqcja.default\formhistory.sqlite,+3:00
+
+Bookmarks
+Item,URL,Date Added,Browser,Windows User,Profile,Evidence Location,Timezone
+Rape conviction quashed by judges,http://news.bbc.co.uk/go/rss/-/2/hi/uk_news/scotland/edinburgh_and_east/8406437.stm,"24/12/30, 01:32:49",Firefox,terry,fdzuqcja.default,TERRY_Workstation-0:\Users\terry\AppData\Roaming\Mozilla\Firefox\Profiles\fdzuqcja.default\places.sqlite,+3:00
+
+USB
+Item,Device Type,Product ID,Serial Number,Revision,Date Last Connected,Date First Connected,Event Type,Date Connected/Disconnected,Evidence Location,Timezone
+LaCie Rugged FW/USB,Disk,Rugged FW/USB,00D04B881007C255&0,,"24/12/30, 19:58:35",,-,-,TERRY_Workstation-0:\Windows\System32\Config\SYSTEM\ControlSet001\Enum\USBSTOR\Disk&Ven_LaCie&Prod_Rugged_FW/USB&Rev_\00D04B881007C255&0,+3:00
+
+Mounted Volumes
+Item,Mounted Volumes,Location Volume,File Location,Timezone
+C: ee08431d-d4a4-11de-9ef4-806e6f6e6963,C: ee08431d-d4a4-11de-9ef4-806e6f6e6963,MountedDevices\\DosDevices\C:,TERRY_Workstation-0:\Windows\System32\Config\SYSTEM\MountedDevices\\??\Volume{ee08431d-d4a4-11de-9ef4-806e6f6e6963},+3:00
+
