@@ -15,6 +15,14 @@ tool to scramble a file.
 > has been re-run here on the neutral sample `CIT-218 Student - 000000000`. Student ID has
 > been removed from the code's output filenames.
 
+**Contents:** [Q1](#question-1--password-protection-tools-compared) ·
+[Q2](#question-2--e-mail-header-forensics-gmail-vs-outlook) ·
+[Q3](#question-3--bit-shifting-tool-c) ·
+[Resources & Links](#-resources--links) ·
+[Tools & Gadgets](#%EF%B8%8F-tools--gadgets-and-how-they-were-used) ·
+[Key Pictures](#-key-pictures) ·
+[Source file map](#%EF%B8%8F-source-file-map)
+
 ---
 
 ## Question 1 — Password-protection tools compared
@@ -123,7 +131,80 @@ At a **7-bit** shift they diverge — logical loses the bits pushed off the top 
 data from basic keyword searches. Knowing logical vs circular behavior tells an examiner
 whether scrambled data can be recovered and how.
 
+**Can the original be recovered?**
+- **Logical:** no. Each shift throws away the top bits, and by 7 bits every byte is only
+  `00` or `80` — the text is gone for good.
+- **Circular:** yes. Rotating right by the same number of bits (or left by `8 − bits`)
+  gives back the original bytes exactly.
+
 ---
+
+## 📚 Resources & Links
+
+| Resource | Used for |
+|---|---|
+| Textbook *Guide to Computer Forensics and Investigations*, 7th ed., pp. 463–464 (e-mail headers) | Q2 — which header fields matter. The textbook pages are not included (publisher copyright). |
+| [Gmail — Trace an email with its full headers](https://support.google.com/mail/answer/29436) | Q2 — *Show original* in Gmail |
+| [Outlook — View internet message headers](https://support.microsoft.com/en-us/office/view-internet-message-headers-in-outlook-cd039382-dc6e-4264-ac74-c048563d212c) | Q2 — message source / properties in Outlook |
+| [MxToolbox Email Header Analyzer](https://mxtoolbox.com/EmailHeaders.aspx) | Q2 — optional: turns raw headers into a readable hop table |
+| [7-Zip](https://www.7-zip.org/) · [WinRAR](https://www.win-rar.com/) · [VeraCrypt](https://www.veracrypt.fr/) · [BitLocker](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/) · [AxCrypt](https://axcrypt.net/) | Q1 — the five tools compared |
+| [C# bitwise and shift operators](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/bitwise-and-shift-operators) | Q3 — `<<`, `>>`, `&`, `\|` |
+| Instructor's C# template (`Q3_Code.docx`) | Q3 — starting point; not included (course material) |
+
+---
+
+## 🛠️ Tools & Gadgets (and how they were used)
+
+| Tool | Question | Method |
+|---|---|---|
+| 7-Zip, WinRAR, VeraCrypt, BitLocker, AxCrypt | Q1 | Compared on type, platform, encryption, and what happens when the password is lost |
+| Gmail (web) | Q2 | Sent a message to self → *More (⋮) → Show original* → read SPF/DKIM/DMARC, `Message-ID`, `Received:` hops |
+| Outlook / Hotmail | Q2 | Same message → *View message source / details* → followed every `Received:` hop (server, IP, time, TLS) |
+| Notepad | Q3 | Wrote `BitShiftFile.cs` and the input text file |
+| C# compiler `csc.exe` (.NET Framework 4.8, C# 5) | Q3 | `csc BitShiftFile.cs` in Command Prompt → `BitShiftFile.exe` |
+| Command Prompt | Q3 | `BitShiftFile.exe input.txt` → writes both output files |
+
+**Q3 method, step by step**
+1. Read the input file and drop the line breaks.
+2. For each character take one byte (`c & 0xFF`).
+3. **Logical:** `(b << bits) & 0xFF` — shift left, keep 8 bits.
+4. **Circular:** `((b << bits) | (b >> (8 - bits))) & 0xFF` — the bits that fall off the left
+   come back on the right.
+5. Do it for **1 to 7 bits** in a loop and write each result as hex, one block per shift.
+
+**Changes from the instructor's template:** the program loops 1–7 by itself, so it takes
+only the input file (`BitShiftFile.exe [inputfile]`) instead of `[inputfile] [number of bits]`;
+it prints the result as **hex** so the scrambled bytes are readable; it skips line breaks;
+and it saves both files into an `output\` folder.
+
+---
+
+## 📸 Key Pictures
+
+The original screenshots are **not** published — they show the author's name and student
+ID (in the input file, file names and output), e-mail addresses, and a profile picture.
+These pictures were **re-created** from the files in this folder, run on the neutral sample.
+
+| # | Picture | What it shows | Done by |
+|:---:|:---:|---|---|
+| 1 | <a href="images/01-build-and-run.png"><img src="images/01-build-and-run.png" width="360"></a> | Compiling `BitShiftFile.cs` and running it on `input_sample.txt` — it reports the two output files | The author (re-created on sample data) |
+| 2 | <a href="images/02-logical-vs-circular.png"><img src="images/02-logical-vs-circular.png" width="360"></a> | Logical vs circular result for every shift from 1 to 7 bits. Logical fills up with `00`/`80`; circular keeps all the bits | The author (re-created on sample data) |
+
+No pictures are shown for Q2 — every header screenshot contained personal e-mail data.
+
+---
+
+## 🗂️ Source file map
+
+| Original file | In this repo |
+|---|---|
+| `HW3.docx` (the answers) | **Not published** — name, ID, e-mails and headers. Q1–Q3 answers are summarized above. |
+| `BitShiftFile.cs` | [`BitShiftFile.cs`](BitShiftFile.cs) — output folder changed from a local drive path to `output`, and the student ID removed from the output file names |
+| `BitShiftFile.exe` | Not published — build it from the source with `csc` |
+| `input_<ID>.txt` | Replaced by [`input_sample.txt`](input_sample.txt) (neutral text) |
+| `logical_shift_output_<ID>.txt`, `circular_shift_output_<ID>.txt` | Replaced by [`logical_shift_output.txt`](logical_shift_output.txt) and [`circular_shift_output.txt`](circular_shift_output.txt), regenerated from the sample |
+| `Q3_Code.docx` | Not published — instructor's code template |
+| `Pages463-464.pdf` | Not published — textbook pages (cited above) |
 
 ## Files in this folder
 
@@ -133,5 +214,6 @@ homework-3-bit-shifting-and-email-forensics/
 ├── BitShiftFile.cs            # the bit-shift tool (student ID removed from output names)
 ├── input_sample.txt           # neutral sample input
 ├── logical_shift_output.txt   # regenerated from the sample
-└── circular_shift_output.txt  # regenerated from the sample
+├── circular_shift_output.txt  # regenerated from the sample
+└── images/                    # re-created pictures (sample data only)
 ```

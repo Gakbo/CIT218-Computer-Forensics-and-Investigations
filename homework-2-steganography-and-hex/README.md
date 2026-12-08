@@ -18,6 +18,14 @@ steganography tool).
 > harmless sample secret, so the method is fully demonstrated without exposing anyone's
 > identity. The author's name and student ID have likewise been removed throughout.
 
+**Contents:** [Q1](#question-1--hide-text-in-a-file-and-reveal-it-with-a-hex-editor) ·
+[Q2](#question-2--identify-file-types-by-their-hex-header-magic-numbers) ·
+[Q3](#question-3--hide-a-zip-inside-an-image-manual--tool) ·
+[Resources & Links](#-resources--links) ·
+[Tools & Gadgets](#%EF%B8%8F-tools--gadgets-and-how-they-were-used) ·
+[Key Pictures](#-key-pictures) ·
+[Source file map](#%EF%B8%8F-source-file-map)
+
 ---
 
 ## Question 1 — Hide text in a file and reveal it with a Hex Editor
@@ -55,6 +63,28 @@ contained the author's name/ID, so they are not reproduced here.)
 ---
 
 ## Question 3 — Hide a ZIP inside an image (manual + tool)
+
+### Part A — Reveal the secret key in the handout's `spamcarver.jpg`
+
+The handout (based on the InfoSec Institute article *"Steganography: What your eyes don't
+see"*) gives a CTF picture, `spamcarver.jpg`, with a key hidden inside it. The name is the
+hint: **file carving**. The steps, with the offsets found in that file:
+
+1. Open `spamcarver.jpg` in the hex editor. It starts with `FF D8` (JPEG Start-Of-Image) as normal.
+2. Search for the JPEG end marker `FF D9`. There are **two** hits — `0xCB8C` and `0xE829` —
+   which is a sign that something is stuck on after the picture.
+3. Right after the first one, at **`0xCB8E`**, comes `50 4B 03 04` — a ZIP header.
+   The ZIP's end record `50 4B 05 06` is at **`0xFA01`**, and the file ends at `0xFA17`.
+4. Select from `0xCB8E` to the end → **Copy Block → Into New File** → save as a `.zip`.
+5. The ZIP holds one file whose name is **eight spaces**, which won't extract. In the hex
+   editor, replace the `20 20 20 20 20 20 20 20` name (it appears twice — local header and
+   central directory) with a normal name.
+6. Extract it: the file inside is another **JPEG**. Rename it to `.jpg` and open it — the
+   key is written in the picture.
+
+`spamcarver.jpg` and the handout belong to their authors, so they are not included here.
+The [article](https://resources.infosecinstitute.com/topic/steganography-what-your-eyes-dont-see/)
+explains the same steps.
 
 ### Part B — Append a ZIP to an image with a hex editor
 
@@ -106,6 +136,67 @@ is the **same size** as the original and the change is not visible.
 
 ---
 
+## 📚 Resources & Links
+
+| Resource | Used for |
+|---|---|
+| Course handouts *StegAndHexEditor* (`.docx` and `_2.pdf`) | Q1 and Q3 — step-by-step guide. Not included (course material). |
+| [InfoSec Institute — *Steganography: What your eyes don't see*](https://resources.infosecinstitute.com/topic/steganography-what-your-eyes-dont-see/) | Q3a — the `spamcarver.jpg` walkthrough the handout is based on |
+| [Gary Kessler — File Signatures table](https://www.garykessler.net/library/file_sigs.html) | Q2 — checking the "actual" hex headers found online |
+| [Wikipedia — List of file signatures](https://en.wikipedia.org/wiki/List_of_file_signatures) | Q2 — second source for magic numbers |
+| [WinHex (X-Ways)](https://www.x-ways.net/winhex/) · [HxD](https://mh-nexus.de/en/hxd/) | Q1–Q3 — hex editors |
+| [OpenPuff](https://embeddedsw.net/OpenPuff_Steganography_Home.html) | Q3c — steganography tool |
+
+---
+
+## 🛠️ Tools & Gadgets (and how they were used)
+
+| Tool | Question | Method |
+|---|---|---|
+| **WinHex / HxD** (hex editor) | Q1, Q2, Q3 | Read headers at offset 0; *Find Hex Values* for `FF D9` and `50 4B 03 04`; *Copy Block → Into New File* to carve out a ZIP; edit bytes in place |
+| **Copy method** (from the handout) | Q1 | Join a short text onto the end of an image so the text sits after the image data |
+| **Word, Excel, PowerPoint** | Q2 | Made one sample file of each type to read its header |
+| **Photo and short video** | Q2 | Made `.jpg`, `.gif`, `.mp3`, `.mp4` samples (personal files — not published) |
+| **Hash calculator** (SHA-224 / SHA-256) | Q2 | Hash of each file as its fingerprint |
+| **ZIP tool** (Windows / 7-Zip) | Q3 | Made the ZIP to hide, and opened the carved ZIP |
+| **OpenPuff** | Q3c | Hid a message inside a **BMP** (lossless) cover with a password; the stego BMP stayed the **same size** |
+
+**Method in short**
+1. **Hide (append):** put the payload *after* the cover's end marker (`FF D9` for JPEG).
+   Viewers stop at the marker, so the picture looks the same; the file is bigger.
+2. **Find:** in the hex editor, look for a second end marker or a known header
+   (`50 4B 03 04` = ZIP) after the real end of the file.
+3. **Carve:** copy from the header to the end record (`50 4B 05 06` + 18 bytes) into a new file.
+4. **Compare:** appending makes the file larger; a stego tool like OpenPuff hides the data
+   inside the pixels, so the size stays the same and a hex editor shows nothing obvious.
+
+---
+
+## 📸 Key Pictures
+
+The original screenshots are **not** published — they show the author's ID card, face,
+name and student ID. These pictures were **re-created** from the placeholder files in this
+folder, so they show the same thing with no personal data.
+
+| # | Picture | What it shows | Done by |
+|:---:|:---:|---|---|
+| 1 | <a href="images/sample-cover.jpg"><img src="images/sample-cover.jpg" width="170"></a> <a href="images/sample-hidden.jpg"><img src="images/sample-hidden.jpg" width="170"></a> | Before and after: `sample-cover.jpg` (56,771 bytes) and `sample-hidden.jpg` (56,952 bytes). They look the same — the 181-byte ZIP is only visible in a hex editor | The author (placeholder) |
+| 2 | <a href="images/hex-views/01-hex-jpeg-header.png"><img src="images/hex-views/01-hex-jpeg-header.png" width="360"></a> | Q2 — a JPEG header at offset 0: `FF D8 FF E0`, then `JFIF` | The author (re-created) |
+| 3 | <a href="images/hex-views/02-hex-zip-start.png"><img src="images/hex-views/02-hex-zip-start.png" width="360"></a> | Q3b — the picture ends with `FF D9`, and the ZIP header `50 4B 03 04` starts right after it at offset 56,771 (`0xDDC3`); the hidden file name `secret.txt` is readable | The author (re-created) |
+| 4 | <a href="images/hex-views/03-hex-zip-end.png"><img src="images/hex-views/03-hex-zip-end.png" width="360"></a> | Q3b — the ZIP's end record `50 4B 05 06` at `0xDE62`, in the last 22 bytes of the file | The author (re-created) |
+
+---
+
+## 🗂️ Source file map
+
+| Original file | In this repo |
+|---|---|
+| `HW2 (1).docx` (the answers) | **Not published** — screenshots of the ID card, face, name and ID. Method summarized above. |
+| `ID.jpg`, `ID - Copy.jpg/.bmp`, `ID - Copy_steg.bmp`, `hidden.jpg`, `hidden2.jpg` | **Not published** — the real ID card (and copies with data hidden inside). Replaced by `images/sample-cover.jpg` and `images/sample-hidden.jpg`. |
+| Personal sample files (`.docx`, `.xlsx`, `.pptx`, `.txt`, `.gif`, `.jpg`, `.mp3`, `.mp4`, `.zip`) | **Not published** — they hold the author's name, ID, photo and video. Their headers are listed in the Q2 table. |
+| `spamcarver.jpg`, carved `.zip` files | Not published — the handout's CTF file (see Q3a) |
+| `StegAndHexEditor.docx`, `StegAndHexEditor_2.pdf` | Not published — course handouts |
+
 ## Files in this folder
 
 ```
@@ -114,7 +205,8 @@ homework-2-steganography-and-hex/
 └── images/
     ├── sample-cover.jpg     # neutral placeholder cover (before)
     ├── secret.zip           # harmless payload (contains secret.txt)
-    └── sample-hidden.jpg    # cover + appended ZIP (after)
+    ├── sample-hidden.jpg    # cover + appended ZIP (after)
+    └── hex-views/           # re-created hex-editor pictures of the files above
 ```
 
 The original `.docx` write-up is **not** published because its embedded screenshots show
