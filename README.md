@@ -99,9 +99,9 @@ Comparing password-protection tools, e-mail-header forensics (Gmail vs Outlook),
 
 ## 👥 Team & Roles
 
-Roles and the recommended week for each member, as set out in the project RoadMap:
+Roles and the recommended **semester week** for each member, as set out in the project RoadMap:
 
-| Member | Role | Weeks |
+| Member | Role | Semester weeks |
 |---|---|---|
 | **Mohammed Khalil Al Saeed** | Team Leader — acquisition, imaging, timeline coordination, final report | 9–14 |
 | **Abdulrahman Nabeel Faisal** | Network Analyst — PCAP / Wireshark examination | 12–13 |
@@ -109,9 +109,9 @@ Roles and the recommended week for each member, as set out in the project RoadMa
 | **Abdulaziz Almoajil** | Registry & Steganography Analyst — registry artifacts, stego detection | 12–13 |
 | **Mustifa** | Report & Demo Specialist — report assembly and presentation (imaging/disk backup) | 11–15 |
 
-Stage-by-stage assignment (from the RoadMap's *Who* / *When*):
+Stage-by-stage assignment (from the RoadMap's *Who* / *When*). "When" is the week of the semester:
 
-| Stage | Who | When |
+| Stage | Who | When (semester week) |
 |---|---|---|
 | 0 — Acquisition & verify evidence | Mohammed (Leader), or any assigned member | Week 9–10 |
 | 1 — Create forensic copies (imaging) | Mohammed (Leader) + Mustifa (backup) | Week 11 |
