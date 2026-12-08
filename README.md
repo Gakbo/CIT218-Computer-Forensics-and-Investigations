@@ -66,10 +66,13 @@ drive and deleted to cover tracks.
 project/
 ├── CIT-218 Network Forensics Investigation - Final Report.docx   # full report (redacted)
 ├── CIT-218 Network Forensics - Presentation.pptx                 # slide deck (redacted)
-└── artifacts/
-    ├── network_timeline.csv / .xlsx   # Stage-2 network event timeline
-    ├── sources.txt                    # tools, commands and evidence sources
-    └── Stego-report.txt               # Stage-5 steganography analysis walkthrough
+├── artifacts/
+│   ├── network_timeline.csv / .xlsx   # Stage-2 network event timeline
+│   ├── sources.txt                    # tools, commands and evidence sources
+│   └── Stego-report.txt               # Stage-5 steganography analysis walkthrough
+└── working-documents/
+    ├── CIT-218 Project RoadMap.docx                 # team methodology / step-by-step plan
+    └── CIT-218 Pre-Report 2 (Progress Report).docx  # Stage 0–6 progress report (59 evidence screenshots)
 ```
 
 ### 2. [`homework-2-steganography-and-hex/`](homework-2-steganography-and-hex/)
