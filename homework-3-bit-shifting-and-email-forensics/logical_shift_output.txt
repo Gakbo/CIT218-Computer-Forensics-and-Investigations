@@ -1,0 +1,28 @@
+Original Text : CIT-218 Student - 000000000
+Bits shifted  : 1
+Logical (hex) : 86 92 A8 5A 64 62 70 40 A6 E8 EA C8 CA DC E8 40 5A 40 60 60 60 60 60 60 60 60 60
+
+Original Text : CIT-218 Student - 000000000
+Bits shifted  : 2
+Logical (hex) : 0C 24 50 B4 C8 C4 E0 80 4C D0 D4 90 94 B8 D0 80 B4 80 C0 C0 C0 C0 C0 C0 C0 C0 C0
+
+Original Text : CIT-218 Student - 000000000
+Bits shifted  : 3
+Logical (hex) : 18 48 A0 68 90 88 C0 00 98 A0 A8 20 28 70 A0 00 68 00 80 80 80 80 80 80 80 80 80
+
+Original Text : CIT-218 Student - 000000000
+Bits shifted  : 4
+Logical (hex) : 30 90 40 D0 20 10 80 00 30 40 50 40 50 E0 40 00 D0 00 00 00 00 00 00 00 00 00 00
+
+Original Text : CIT-218 Student - 000000000
+Bits shifted  : 5
+Logical (hex) : 60 20 80 A0 40 20 00 00 60 80 A0 80 A0 C0 80 00 A0 00 00 00 00 00 00 00 00 00 00
+
+Original Text : CIT-218 Student - 000000000
+Bits shifted  : 6
+Logical (hex) : C0 40 00 40 80 40 00 00 C0 00 40 00 40 80 00 00 40 00 00 00 00 00 00 00 00 00 00
+
+Original Text : CIT-218 Student - 000000000
+Bits shifted  : 7
+Logical (hex) : 80 80 00 80 00 80 00 00 80 00 80 00 80 00 00 00 80 00 00 00 00 00 00 00 00 00 00
+

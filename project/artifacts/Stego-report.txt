@@ -1,0 +1,138 @@
+STAGE 5 — STEGANOGRAPHY ANALYSIS REPORT (Final Scenario)
+Analyst: Member 3
+
+Carved Images Used as Stego Carriers:
+1. Carved .GIF — found at 0x3A2D83000  --> stego_0x3A2D83000.gif
+2. Carved .JPG — found at 0x6E9D5B000  --> stego_0x6E9D5B000.jpg
+3. Carved .JPG — found at 0x708C1D000  --> stego_0x708C1D000.jpg
+4. Carved .PNG — found at 0x2781A6000  --> stego_0x2781A6000.png
+
+Hidden Payloads (Scenario Design):
+- Image 1 (GIF): hidden_part1.txt (suspicious IPs and attacker host)
+- Image 2 (JPG): hidden_part2.txt (filenames, URLs, timestamps, artifacts)
+- Image 3 (JPG): main-50.pdf (fake confidential document, base64-encoded)
+- Image 4 (PNG): payload.zip (ZIP containing hidden_part1.txt, hidden_part2.txt, main-50.pdf, artifacts_summary.txt)
+  * payload.zip is base64-encoded and stored in PNG text chunks.
+
+Embedding Methods (Technical Details):
+- GIF:
+  * Payload embedded as GIF Comment Extension using Pillow 'comment' field.
+  * The comment contains the full UTF-8 text of hidden_part1.txt.
+
+- JPG 1 (offset 0x6E9D5B000):
+  * Original JPG bytes copied, then hidden_part2.txt appended after EOF.
+  * Tagged with markers:
+      <!--HIDDEN_STEGO_PART2_START-->
+      <!--HIDDEN_STEGO_PART2_END-->
+
+- JPG 2 (offset 0x708C1D000):
+  * Original JPG bytes copied, then main-50.pdf content is base64-encoded and appended.
+  * Tagged with markers:
+      <!--HIDDEN_MAIN50_PDF_B64_START-->
+      <!--HIDDEN_MAIN50_PDF_B64_END-->
+
+- PNG (offset 0x2781A6000):
+  * Base64-encoded payload.zip stored in PNG tEXt chunks:
+      key: stego_payload_type = base64(zip(payload.zip))
+      key: stego_payload_data = <base64 data split into lines>
+
+------------------------------------------------------------
+DETECTION & EXTRACTION WALKTHROUGH (LAB STEPS)
+------------------------------------------------------------
+
+1) Initial Detection
+--------------------
+Toolset:
+- IrfanView (metadata view)
+- OSForensics / hex viewer
+- strings (command-line)
+- exiftool (for PNG text)
+- binwalk (for generic embedded data)
+
+A. GIF (stego_0x3A2D83000.gif)
+   - Open in IrfanView -> Image -> Information.
+   - Note normal dimensions and file type (GIF87a/GIF89a).
+   - Use a hex viewer to search for readable ASCII strings.
+   - The hidden comment containing 'HIDDEN PART 1 - NETWORK ARTEFACTS' can be recovered from the GIF Comment Extension.
+
+B. JPG 1 (stego_0x6E9D5B000.jpg)
+   - Run: strings stego_0x6E9D5B000.jpg | more
+   - Look for tag: HIDDEN_STEGO_PART2_START
+   - Everything between START and END markers is the content of hidden_part2.txt.
+
+C. JPG 2 (stego_0x708C1D000.jpg)
+   - Run: strings stego_0x708C1D000.jpg | find "HIDDEN_MAIN50_PDF_B64_START"
+   - Copy the base64 block between START and END into a separate file (e.g., main50_b64.txt).
+   - Decode with:
+       base64 -d main50_b64.txt > recovered_main-50.pdf
+   - Verify recovered_main-50.pdf opens in a PDF viewer and matches the expected text.
+
+D. PNG (stego_0x2781A6000.png)
+   - Run: exiftool stego_0x2781A6000.png
+   - Look for keys:
+       stego_payload_type
+       stego_payload_data
+   - Copy the base64 data into payload_b64.txt.
+   - Decode with:
+       base64 -d payload_b64.txt > recovered_payload.zip
+   - Extract with:
+       unzip recovered_payload.zip
+   - Verify the presence of:
+       hidden_part1.txt
+       hidden_part2.txt
+       main-50.pdf
+       artifacts_summary.txt
+
+2) Correlation Back to Stage 2
+------------------------------
+- hidden_part1.txt contains:
+    * Internal IP: 192.168.1.105
+    * External IP: 150.214.142.197
+    * Notes about attacker / C2 server and references to Stage 2 screenshots.
+
+- hidden_part2.txt contains:
+    * Suspicious filenames: main-50.pdf, .cer files.
+    * Suspicious URLs and domains: local.domain/wwww, local.domain/wwww/main-50.pdf.
+    * Timestamps: 936.29, 936.75 seconds.
+    * Confirmation of HTTP GET --> main-50.pdf and external IP 150.214.142.197.
+
+- main-50.pdf (embedded in JPG 2 and included in payload.zip):
+    * Fake confidential PDF representing a stolen document referenced in Stage 2.
+
+- payload.zip (embedded in PNG):
+    * Aggregates all hidden artefacts in a single exfiltration container.
+
+This creates a coherent narrative:
+- Stage 2 identifies the attacker IP, suspicious file main-50.pdf, and domains.
+- Stage 5 demonstrates how the attacker could hide these artefacts in carved images
+  using steganography prior to exfiltration.
+
+3) "How It Would Look With StegHide" (for Report Discussion)
+------------------------------------------------------------
+Note: Actual StegHide is limited to specific file types (JPG/JPEG, BMP, WAV, AU)
+and does not support PNG or GIF directly. However, in a real lab using StegHide
+the workflow would conceptually look like:
+
+Embed:
+  steghide embed -cf cover1.jpg -ef hidden_part1.txt -sf stego1.jpg -p CIT218!
+  steghide embed -cf cover2.jpg -ef hidden_part2.txt -sf stego2.jpg -p CIT218!
+  steghide embed -cf cover3.jpg -ef main-50.pdf    -sf stego3.jpg -p mainPDF!
+  steghide embed -cf cover4.jpg -ef payload.zip    -sf stego4.jpg -p ZIPattack!
+
+Extract:
+  steghide extract -sf stego1.jpg -p CIT218!
+  steghide extract -sf stego2.jpg -p CIT218!
+  steghide extract -sf stego3.jpg -p mainPDF!
+  steghide extract -sf stego4.jpg -p ZIPattack!
+
+In this project, due to tool and format limitations in the lab environment, the
+actual embedding was implemented using GIF Comment Extensions, PNG text chunks,
+and appended base64 segments in JPG files rather than using the StegHide tool
+directly. The concept and forensic reasoning, however, remain equivalent.
+
+Final Conclusion:
+-----------------
+All four carved images were confirmed to contain hidden payloads consistent with
+the Stage 2 findings (IPs, domains, filenames, timestamps, and the main-50.pdf
+document). The PNG image consolidates all artefacts into a single ZIP container,
+simulating an exfiltration-ready stego object.

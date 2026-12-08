@@ -1,0 +1,32 @@
+Sources and Tools Used:
+
+1. Oracle VM VirtualBox
+   - Used to create and run the Kali Linux VM.
+   - Command used:
+     "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe" clonemedium disk "C:\Users\<user>\VirtualBox VMs\Kali Linux\Kali Linux.vdi" server_raw.dd --format RAW
+
+2. Linux Tools
+   - Apache2 installation:
+     sudo apt update
+     sudo apt install apache2
+   - File creation:
+     echo "Sensitive data" > /var/www/html/secret.txt
+
+3. Hashing Tools
+   - Windows PowerShell Get-FileHash
+   - HashMyFiles (optional)
+   - MD5 and SHA-256 values saved in hashes.txt
+
+4. Documentation Resources
+   - Computer Forensics principles (general)
+   - Course project instructions
+   - Any tutorial links you used:
+     	https://digitalcorpora.org/corpora/scenarios/m57-patents-scenario/
+     	https://cfreds-archive.nist.gov/winreg/cfreds-2017-winreg/cfreds-2017-winreg.html
+     	https://www.malware-traffic-analysis.net/training-exercises.html
+
+5. Evidence Files Collected:
+   - Evidence_raw\server_raw.dd
+   - Logs\hashes.txt
+   - Logs\chain_of_custody.csv
+   - Report\sources.txt

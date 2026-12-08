@@ -1,0 +1,21 @@
+TimeStamp_utc,src_ip,src_port,dst_ip ,dst_port,Protocol,Bytes,Notes,,,,,,,,,
+936.29 sec,192.168.1.105,4231,150.214.142.197,80,HTTP,1024,GET main-50.pdf,,,,,,,,,
+936.75 sec,150.214.142.197,80,192.168.1.105,4231,HTTP,2048,Sent PDF payload,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,dst = (address receiving),,,,,
+,,,,,,,,,,,src = source,,,,,
+,,,,,,,,,,,utc = (Coordinated Universal Time),,,,,
+,,,,,,,,,,,TimeStamp: The exact time when the network event happened,,,,,
+,,,,,,,,,,,"Where ""TimeStamp_utc"" comes from:
+
+Wireshark “Time” column
+
+Flow Graph
+
+TCP Stream window",,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
