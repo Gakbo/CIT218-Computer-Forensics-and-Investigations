@@ -97,6 +97,34 @@ Comparing password-protection tools, e-mail-header forensics (Gmail vs Outlook),
 
 ---
 
+## 👥 Team & Roles
+
+Roles and the recommended week for each member, as set out in the project RoadMap:
+
+| Member | Role | Weeks |
+|---|---|---|
+| **Mohammed Khalil Al Saeed** | Team Leader — acquisition, imaging, timeline coordination, final report | 9–14 |
+| **Abdulrahman Nabeel Faisal** | Network Analyst — PCAP / Wireshark examination | 12–13 |
+| **Saud Almarri** | Disk Analyst — disk imaging, file carving, recovery | 12–13 |
+| **Abdulaziz Almoajil** | Registry & Steganography Analyst — registry artifacts, stego detection | 12–13 |
+| **Mustifa** | Report & Demo Specialist — report assembly and presentation (imaging/disk backup) | 11–15 |
+
+Stage-by-stage assignment (from the RoadMap's *Who* / *When*):
+
+| Stage | Who | When |
+|---|---|---|
+| 0 — Acquisition & verify evidence | Mohammed (Leader), or any assigned member | Week 9–10 |
+| 1 — Create forensic copies (imaging) | Mohammed (Leader) + Mustifa (backup) | Week 11 |
+| 2 — Network examination (Wireshark) | Abdulrahman (Network Analyst) | Week 12 |
+| 3 — Disk/image examination & carving | Saud (Disk Analyst) + Mustifa (backup) | Week 12 |
+| 4 — Registry & artifacts analysis | Abdulaziz (Registry & Stego Analyst) | Week 12–13 |
+| 5 — Steganography detection & extraction | Abdulaziz (lead) + Saud (assist) | Week 13 |
+| 6 — Correlation & master timeline | Saud + Abdulaziz + Abdulrahman, coordinated by Mohammed | Week 13 |
+| 7 — Reports & exports | Mustifa (Report & Demo Specialist) + Mohammed (Leader) | Week 14 |
+| 8 — Presentation & demo | All members; Mustifa leads the demo | Week 15 |
+
+---
+
 ## 📚 Course Information
 
 | | |
@@ -104,7 +132,6 @@ Comparing password-protection tools, e-mail-header forensics (Gmail vs Outlook),
 | **Course** | CIT-218: Computer Forensics and Investigations |
 | **Project** | Network Forensics on a Simulated Corporate Breach (Team 2A) |
 | **Semester** | 251 |
-| **Team** | Mohammed Khalil Al Saeed (team lead), Abdulrahman Nabeel Faisal, Abdulaziz Almoajil, Saud Almarri |
 | **Advisor** | Dr. Muhammed Faisal |
 | **Maintainer** | [Gakbo](https://github.com/Gakbo) |
 
